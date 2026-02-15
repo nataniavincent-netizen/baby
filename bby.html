@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Josh 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ffd6e8, #ffeaf5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  overflow: hidden;
+}
+
+.container {
+  padding: 20px;
+  max-width: 90%;
+}
+
+h1 {
+  font-size: 24px;
+  color: #ff4d88;
+}
+
+button {
+  padding: 15px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  background-color: #ff80aa;
+  color: white;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: 0.3s ease;
+}
+
+button:hover {
+  background-color: #ff4d88;
+}
+
+#message {
+  margin-top: 25px;
+  font-size: 18px;
+  color: #444;
+  min-height: 50px;
+}
+
+img {
+  margin-top: 20px;
+  width: 200px;
+  max-width: 80%;
+  border-radius: 15px;
+  display: none;
+}
+
+.heart {
+  position: absolute;
+  color: #ff4d88;
+  font-size: 20px;
+  animation: float 4s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Reasons Why You’re My Favorite Human 💕</h1>
+  <button onclick="showReason()">Click to feel loved</button>
+  <div id="message"></div>
+  <img id="babyPhoto" src="baby.jpg" alt="Baby Photo">
+</div>
+
+<script>
+const reasons = [
+  "Your smile makes my entire day better ☀️",
+  "You’re the best person for me💖",
+  "You make me feel safe and loved 🥹",
+  "You’re my biggest comfort person 🤍",
+  "You’re so handsome it’s illegal 😌",
+  "You support me in everything 💪",
+  "You’re my favorite notification 📱",
+  "You were born on the best day ever 🎂",
+  "You love me unconditionally💘",
+  "You are loyal and only have eyes for me👀",
+"You love me sm and you'll never leave me 💋",
+];
+
+let index = 0;
+
+function showReason() {
+  if (index < reasons.length) {
+    document.getElementById("message").innerText = reasons[index];
+    createHeart();
+    index++;
+  } else {
+    document.getElementById("message").innerHTML =
+      "Happy Birthday, Josh 🎉💖<br>You are my forever favorite human.";
+    document.getElementById("babyPhoto").style.display = "block";
+  }
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerText = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 4000);
+}
+</script>
+
+</body>
+</html>
